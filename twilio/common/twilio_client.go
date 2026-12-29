@@ -1,6 +1,7 @@
 package common
 
 import (
+	"github.com/RJPearson94/twilio-sdk-go/client"
 	accounts "github.com/RJPearson94/twilio-sdk-go/service/accounts/v1"
 	api "github.com/RJPearson94/twilio-sdk-go/service/api/v2010"
 	chat "github.com/RJPearson94/twilio-sdk-go/service/chat/v2"
@@ -26,6 +27,7 @@ type TwilioClient struct {
 	Chat          *chat.Chat
 	Conversations *conversations.Conversations
 	Flex          *flex.Flex
+	IAM           *client.Client
 	Messaging     *messaging.Messaging
 	Proxy         *proxy.Proxy
 	Serverless    *serverless.Serverless
