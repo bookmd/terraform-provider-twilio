@@ -65,6 +65,7 @@ func (config *Config) Client() (interface{}, diag.Diagnostics) {
 		Chat:          chat.New(sess, sdkConfig),
 		Conversations: conversations.New(sess, sdkConfig),
 		Flex:          flex.New(sess, sdkConfig),
+		IAM:           newIAMClient(sess, *sdkConfig),
 		Messaging:     messaging.New(sess, sdkConfig),
 		Proxy:         proxy.New(sess, sdkConfig),
 		Serverless:    serverless.New(sess, sdkConfig),
@@ -76,6 +77,15 @@ func (config *Config) Client() (interface{}, diag.Diagnostics) {
 		Video:         video.New(sess, sdkConfig),
 	}
 	return client, nil
+}
+
+// Never retries: repeating a create whose response was lost would leave a second, unknown API key.
+func newIAMClient(sess *session.Session, sdkConfig client.Config) *client.Client {
+	sdkConfig.RetryAttempts = utils.Int(0)
+	config := client.NewAPIClientConfig(&sdkConfig)
+	config.SubDomain = "iam"
+	config.APIVersion = "v1"
+	return client.New(sess, config)
 }
 
 func sessionCredentials(config *Config) (*credentials.Credentials, error) {
